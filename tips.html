@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelCo — Travel Tips</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h2 class="brand">TravelCo</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="packages.html">Packages</a>
+<a href="tips.html">Travel Tips</a>
+<a href="booking.html">booking</a>
+<a id="accountLink" class="btn-login" href="login.html">Login</a>
+</nav>
+</div>
+</header>
+
+
+<main class="container">
+<h1>Travel Tips</h1>
+<ul class="tips-list">
+<li><strong>Pack light:</strong> Bring versatile clothing and a small first-aid kit.</li>
+<li><strong>Documents:</strong> Keep digital copies of your passport and tickets.</li>
+<li><strong>Local customs:</strong> Read about local etiquette before you go.</li>
+<li><strong>Money:</strong> Notify your bank and carry a small amount of local currency.</li>
+</ul>
+</main>
+
+
+<footer class="site-footer">
+<div class="container">
+<p>&copy; 2025 TravelCo.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+  const accountLink = document.getElementById('accountLink');
+  const logged = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+  if (logged && accountLink) {
+    accountLink.textContent = 'Logout';
+    accountLink.href = '#';
+    accountLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'login.html';
+    });
+  }
+})();
+</script>
+</body>
+</html>

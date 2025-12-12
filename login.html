@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelCo — Login</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .error-message {
+    color: #FF6B6B;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    display: none;
+  }
+
+  .form-group.error input {
+    border-color: #FF6B6B;
+    background-color: rgba(255, 107, 107, 0.05);
+  }
+
+  .form-group.error .error-message {
+    display: block;
+  }
+
+  .success-message {
+    background-color: #4ECDC4;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: none;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .input-icon {
+    position: relative;
+  }
+
+  .input-icon::after {
+    content: '✓';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4ECDC4;
+    font-weight: bold;
+    display: none;
+  }
+
+  .form-group.valid input::after {
+    display: inline;
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h2 class="brand">
+  <img src="logo.png" alt="TravelCo Logo" />
+  TravelCo
+</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="packages.html">Packages</a>
+<a href="tips.html">Travel Tips</a>
+<a href="booking.html">booking</a>
+<a id="accountLink" class="btn-login" href="login.html">Login</a>
+</nav>
+</div>
+</header>
+
+<div class="form-container">
+<div class="success-message" id="successMessage">
+  ✓ Login successful! Redirecting...
+</div>
+
+<h2>Welcome Back</h2>
+<p>Sign in to your TravelCo account to manage your bookings</p>
+
+<form id="loginForm" novalidate>
+<div class="form-group" id="emailGroup">
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="you@example.com" required />
+<div class="error-message" id="emailError"></div>
+</div>
+
+<div class="form-group" id="passwordGroup">
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Enter your password" required />
+<div class="error-message" id="passwordError"></div>
+</div>
+
+<div class="form-group">
+<input type="checkbox" id="remember" name="remember" />
+<label for="remember" style="display: inline; margin-left: 0.5rem;">Remember me</label>
+</div>
+
+<button type="submit" class="form-submit">Login</button>
+
+<div class="form-link">
+<p>Don't have an account? <a href="signup.html">Create one now</a></p>
+<p><a href="#">Forgot your password?</a></p>
+</div>
+</form>
+</div>
+
+<footer class="site-footer">
+<p>&copy; 2025 TravelCo. All rights reserved.</p>
+</footer>
+
+<script>
+// Form validation
+const loginForm = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const emailError = document.getElementById('emailError');
+const passwordError = document.getElementById('passwordError');
+const emailGroup = document.getElementById('emailGroup');
+const passwordGroup = document.getElementById('passwordGroup');
+const successMessage = document.getElementById('successMessage');
+
+// Email validation regex
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Real-time validation for email
+emailInput.addEventListener('blur', validateEmail);
+emailInput.addEventListener('input', validateEmail);
+
+// Real-time validation for password
+passwordInput.addEventListener('blur', validatePassword);
+passwordInput.addEventListener('input', validatePassword);
+
+function validateEmail() {
+  const email = emailInput.value.trim();
+
+  if (email === '') {
+    showError(emailGroup, emailError, 'Email is required');
+    return false;
+  }
+
+  if (!emailRegex.test(email)) {
+    showError(emailGroup, emailError, 'Please enter a valid email address');
+    return false;
+  }
+
+  clearError(emailGroup, emailError);
+  return true;
+}
+
+function validatePassword() {
+  const password = passwordInput.value;
+
+  if (password === '') {
+    showError(passwordGroup, passwordError, 'Password is required');
+    return false;
+  }
+
+  if (password.length < 6) {
+    showError(passwordGroup, passwordError, 'Password must be at least 6 characters');
+    return false;
+  }
+
+  clearError(passwordGroup, passwordError);
+  return true;
+}
+
+function showError(group, errorElement, message) {
+  group.classList.add('error');
+  group.classList.remove('valid');
+  errorElement.textContent = message;
+}
+
+function clearError(group, errorElement) {
+  group.classList.remove('error');
+  group.classList.add('valid');
+  errorElement.textContent = '';
+}
+
+// Form submission
+loginForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Validate all fields
+  const isEmailValid = validateEmail();
+  const isPasswordValid = validatePassword();
+
+  if (!(isEmailValid && isPasswordValid)) return;
+
+  // Get users from localStorage
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+  if (users.length === 0) {
+    // No users exist — send to signup
+    alert('No accounts found. Redirecting to Sign Up.');
+    window.location.href = 'signup.html';
+    return;
+  }
+
+  const email = emailInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
+  const user = users.find(u => u.email === email);
+
+  if (!user) {
+    showError(emailGroup, emailError, 'No account found for this email');
+    return;
+  }
+
+  if (user.password !== password) {
+    showError(passwordGroup, passwordError, 'Incorrect password');
+    return;
+  }
+
+  // Successful login
+  localStorage.setItem('loggedInUser', JSON.stringify({ name: user.name, email: user.email }));
+
+  if (document.getElementById('remember').checked) {
+    localStorage.setItem('rememberedEmail', email);
+  } else {
+    localStorage.removeItem('rememberedEmail');
+  }
+
+  // Show success message
+  successMessage.style.display = 'block';
+  loginForm.style.display = 'none';
+
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 1400);
+});
+
+// Optional: Load saved email if "Remember me" was checked
+window.addEventListener('load', function() {
+  // If user is already logged in, redirect to home
+  const loggedUser = localStorage.getItem('loggedInUser');
+  if (loggedUser) {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  const savedEmail = localStorage.getItem('rememberedEmail');
+  if (savedEmail) {
+    emailInput.value = savedEmail;
+    document.getElementById('remember').checked = true;
+  }
+});
+
+// Save email if remember me is checked
+document.getElementById('remember').addEventListener('change', function() {
+  if (this.checked) {
+    localStorage.setItem('rememberedEmail', emailInput.value);
+  } else {
+    localStorage.removeItem('rememberedEmail');
+  }
+});
+
+// Toggle account link if logged in
+(function() {
+  const accountLink = document.getElementById('accountLink');
+  const logged = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+  if (logged && accountLink) {
+    accountLink.textContent = 'Logout';
+    accountLink.href = '#';
+    accountLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'login.html';
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelCo — Home</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h2 class="brand">
+  <img src="logo.png" alt="TravelCo Logo" />
+  TravelCo
+</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="packages.html">Packages</a>
+<a href="tips.html">Travel Tips</a>
+<a href="booking.html">booking</a>
+<a id="accountLink" class="btn-login" href="login.html">Login</a>
+</nav>
+</div>
+</header>
+
+
+<section class="hero container">
+<h1>Discover your next adventure</h1>
+<p>Hand-picked tour packages, easy booking and practical travel tips.</p>
+<a href="packages.html" class="btn">Explore Packages</a>
+</section>
+
+
+<section class="container gallery-section">
+<h2>Featured Destinations</h2>
+<p class="muted">A small gallery of places we love</p>
+
+
+<div class="gallery">
+<figure>
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=60" alt="Tropical beach" />
+<figcaption>Maldives — Beaches</figcaption>
+</figure>
+<figure>
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=60" alt="City skyline" />
+<figcaption>New York — City Break</figcaption>
+</figure>
+<figure>
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=60" alt="Mountains" />
+<figcaption>Swiss Alps — Mountain Escape</figcaption>
+</figure>
+<figure>
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Sahara_desert.jpg" alt="Desert" />
+<figcaption>Sahara — Desert Safari</figcaption>
+</figure>
+</div>
+</section>
+
+
+<footer class="site-footer">
+<p>&copy; 2025 TravelCo. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+  const accountLink = document.getElementById('accountLink');
+  const loggedUser = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+
+  // If no users registered yet, send to signup first
+  if (users.length === 0) {
+    window.location.href = 'signup.html';
+    return;
+  }
+
+  // If users exist but nobody logged in, send to login
+  if (!loggedUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // If a user is logged in, show logout link and a welcome label
+  if (loggedUser) {
+    if (accountLink) {
+      accountLink.textContent = 'Logout';
+      accountLink.href = '#';
+      accountLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('loggedInUser');
+        window.location.href = 'login.html';
+      });
+    }
+
+    const brand = document.querySelector('h2.brand');
+    if (brand && loggedUser.name) {
+      const span = document.createElement('span');
+      span.style.marginLeft = '1rem';
+      span.style.fontSize = '0.95rem';
+      span.style.fontWeight = '600';
+      span.textContent = 'Welcome, ' + loggedUser.name;
+      brand.appendChild(span);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

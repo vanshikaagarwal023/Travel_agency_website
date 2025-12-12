@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelCo — Packages</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h2 class="brand">TravelCo</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="packages.html">Packages</a>
+<a href="tips.html">Travel Tips</a>
+<a href="booking.html">booking</a>
+<a id="accountLink" class="btn-login" href="login.html">Login</a>
+</nav>
+</div>
+</header>
+
+
+<main class="container">
+<h1>Tour Packages</h1>
+
+
+<section class="cards">
+<article class="card">
+<h3>Weekend City Break</h3>
+<p class="muted">2 nights • Flights included</p>
+<p>Explore museums, food and nightlife with a local guide.</p>
+<p class="price">From $299</p>
+</article>
+
+
+<article class="card">
+<h3>Tropical Beach Escape</h3>
+<p class="muted">5 nights • All-inclusive</p>
+<p>Relax on white sands and enjoy water activities.</p>
+<p class="price">From $899</p>
+</article>
+
+
+<article class="card">
+<h3>Mountain Adventure</h3>
+<p class="muted">7 nights • Guided hikes</p>
+<p>Hike alpine trails and stay in cozy lodges.</p>
+<p class="price">From $1299</p>
+</article>
+</section>
+</main>
+
+
+<footer class="site-footer">
+<div class="container">
+<p>&copy; 2025 TravelCo.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+  const accountLink = document.getElementById('accountLink');
+  const logged = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+  if (logged && accountLink) {
+    accountLink.textContent = 'Logout';
+    accountLink.href = '#';
+    accountLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'login.html';
+    });
+  }
+})();
+</script>
+</body>
+</html>

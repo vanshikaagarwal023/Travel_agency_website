@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelCo — Booking</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h2 class="brand">
+  <img src="logo.png" alt="TravelCo Logo" />
+  TravelCo
+</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="packages.html">Packages</a>
+<a href="booking.html">Booking</a>
+<a href="tips.html">Travel Tips</a>
+<a class="btn-login" href="login.html">Login</a>
+</nav>
+</div>
+</header>
+
+<section class="booking-section container">
+<h2>Book Your Adventure</h2>
+
+<div class="form-container">
+<form>
+<div class="booking-form-grid">
+<div class="form-group">
+<label for="fullname">Full Name</label>
+<input type="text" id="fullname" name="fullname" placeholder="John Doe" required />
+</div>
+
+<div class="form-group">
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="john@example.com" required />
+</div>
+
+<div class="form-group">
+<label for="phone">Phone Number</label>
+<input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" required />
+</div>
+
+<div class="form-group">
+<label for="destination">Destination</label>
+<select id="destination" name="destination" required>
+<option value="">Select a destination</option>
+<option value="maldives">Maldives — Beaches</option>
+<option value="newyork">New York — City Break</option>
+<option value="swiss">Swiss Alps — Mountain Escape</option>
+<option value="sahara">Sahara — Desert Safari</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="checkin">Check-in Date</label>
+<input type="date" id="checkin" name="checkin" required />
+</div>
+
+<div class="form-group">
+<label for="checkout">Check-out Date</label>
+<input type="date" id="checkout" name="checkout" required />
+</div>
+
+<div class="form-group">
+<label for="guests">Number of Guests</label>
+<input type="number" id="guests" name="guests" min="1" max="10" placeholder="1" required />
+</div>
+
+<div class="form-group">
+<label for="room">Room Type</label>
+<select id="room" name="room" required>
+<option value="">Select room type</option>
+<option value="standard">Standard</option>
+<option value="deluxe">Deluxe</option>
+<option value="suite">Suite</option>
+<option value="penthouse">Penthouse</option>
+</select>
+</div>
+
+<div class="form-group form-group-full">
+<label for="special">Special Requests</label>
+<textarea id="special" name="special" placeholder="Any special requests or dietary preferences?"></textarea>
+</div>
+
+<div class="form-group">
+<input type="checkbox" id="terms" name="terms" required />
+<label for="terms" style="display: inline; margin-left: 0.5rem;">I agree to the terms and conditions</label>
+</div>
+</div>
+
+<div class="booking-summary">
+<h3>Booking Summary</h3>
+<div class="summary-item">
+<span>Destination:</span>
+<strong>Maldives</strong>
+</div>
+<div class="summary-item">
+<span>Check-in:</span>
+<strong id="summary-checkin">-</strong>
+</div>
+<div class="summary-item">
+<span>Check-out:</span>
+<strong id="summary-checkout">-</strong>
+</div>
+<div class="summary-item">
+<span>Guests:</span>
+<strong id="summary-guests">-</strong>
+</div>
+<div class="total-price">
+Total: $<span id="total-price">0</span>
+</div>
+</div>
+
+<button type="submit" class="form-submit">Complete Booking</button>
+</form>
+</div>
+</section>
+
+<footer class="site-footer">
+<p>&copy; 2025 TravelCo. All rights reserved.</p>
+</footer>
+
+<script>
+// Update booking summary
+document.getElementById('destination').addEventListener('change', function() {
+  document.querySelector('.summary-item strong').textContent = this.options[this.selectedIndex].text;
+});
+document.getElementById('checkin').addEventListener('change', function() {
+  document.getElementById('summary-checkin').textContent = this.value;
+});
+document.getElementById('checkout').addEventListener('change', function() {
+  document.getElementById('summary-checkout').textContent = this.value;
+});
+document.getElementById('guests').addEventListener('change', function() {
+  document.getElementById('summary-guests').textContent = this.value + ' guest(s)';
+  document.getElementById('total-price').textContent = (this.value * 500).toFixed(2);
+});
+</script>
+</body>
+</html>
